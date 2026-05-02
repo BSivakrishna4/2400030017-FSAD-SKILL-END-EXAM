@@ -13,7 +13,7 @@ public class ClientDemo {
         SessionFactory sf = new Configuration().configure().buildSessionFactory();
         Session session = sf.openSession();
 
-        // I. Insert a new record
+       
         session.beginTransaction();
 
         Project p = new Project();
@@ -29,7 +29,7 @@ public class ClientDemo {
         int insertedId = p.getId();
         System.out.println("Record Inserted Successfully. ID: " + insertedId);
 
-        // II. View the record based on ID
+        
         Project proj = session.get(Project.class, insertedId);
 
         if (proj != null) {
